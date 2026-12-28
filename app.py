@@ -138,25 +138,80 @@ HTML_TEMPLATE = """
         </div>
     </div>
     <div id="tab-places" class="tab-content">
-        <div class="card">
+        <div class="card" style="border-left-color: #3b82f6;">
+            <h2>🗺️ Explore Sri Lanka (All Regions)</h2>
+            <input type="text" id="place-search" placeholder="🔍 Search Sigiriya, Ella, Yala, Galle..." onkeyup="filterPlaces()">
+        </div>
+        <div class="place-item card">
+            <span class="badge">CULTURAL TRIANGLE</span>
             <h2>🏰 Sigiriya Lion Rock Fortress</h2>
             <p><strong>Best Time:</strong> 6:30 AM • <strong>Ticket:</strong> ~$35 USD (SAARC ~$15)</p>
             <a href="https://google.com" class="btn btn-map" target="_blank">📍 Open in Google Maps</a>
         </div>
-        <div class="card">
+        <div class="place-item card">
+            <span class="badge">CULTURAL TRIANGLE</span>
             <h2>⛰️ Pidurangala Rock</h2>
             <p><strong>Best Time:</strong> 5:30 AM (Sunrise) • <strong>Ticket:</strong> ~LKR 1,000</p>
             <a href="https://google.com" class="btn btn-map" target="_blank">📍 Open in Google Maps</a>
         </div>
-        <div class="card">
-            <h2>🛕 Temple of the Sacred Tooth Relic (Kandy)</h2>
-            <p><strong>Note:</strong> Cover shoulders and knees, remove shoes before entering.</p>
+        <div class="place-item card">
+            <span class="badge">CULTURAL TRIANGLE</span>
+            <h2>🛕 Dambulla Golden Cave Temple</h2>
+            <p><strong>Best Time:</strong> 7:30 AM • <strong>Ticket:</strong> ~LKR 2,000</p>
             <a href="https://google.com" class="btn btn-map" target="_blank">📍 Open in Google Maps</a>
         </div>
-        <div class="card">
-            <h2>🐘 Minneriya Elephant Safari</h2>
-            <p><strong>Best Time:</strong> 2:30 PM – 6:00 PM</p>
-            <a href="https://wa.me/{{ whatsapp }}?text=Hi%20{{ guide_name }},%20I%20want%20to%20book%20a%20Safari%20jeep." class="btn btn-whatsapp" target="_blank">🚙 Book Trusted Safari Jeep</a>
+        <div class="place-item card">
+            <span class="badge">ANCIENT CITIES</span>
+            <h2>🏛️ Anuradhapura & Polonnaruwa</h2>
+            <p><strong>Tip:</strong> Rent a bicycle or tuk-tuk to explore ancient stupas and ruins.</p>
+            <a href="https://google.com" class="btn btn-map" target="_blank">📍 Open in Google Maps</a>
+        </div>
+        <div class="place-item card">
+            <span class="badge">HILL COUNTRY</span>
+            <h2>🛕 Temple of the Sacred Tooth (Kandy)</h2>
+            <p><strong>Note:</strong> Cover shoulders & knees, remove shoes before entering.</p>
+            <a href="https://google.com" class="btn btn-map" target="_blank">📍 Open in Google Maps</a>
+        </div>
+        <div class="place-item card">
+            <span class="badge">HILL COUNTRY</span>
+            <h2>🚂 Nine Arches Bridge & Little Adam's Peak (Ella)</h2>
+            <p><strong>Best Time:</strong> 9:00 AM for train crossing • Scenic tea plantations.</p>
+            <a href="https://google.com" class="btn btn-map" target="_blank">📍 Open in Google Maps</a>
+        </div>
+        <div class="place-item card">
+            <span class="badge">HILL COUNTRY</span>
+            <h2>🍃 Nuwara Eliya & Horton Plains</h2>
+            <p><strong>Best Time:</strong> 6:00 AM for World's End • Carry a warm jacket.</p>
+            <a href="https://google.com" class="btn btn-map" target="_blank">📍 Open in Google Maps</a>
+        </div>
+        <div class="place-item card">
+            <span class="badge">WILDLIFE SAFARI</span>
+            <h2>🐘 Minneriya / Kaudulla Elephant Safari</h2>
+            <p><strong>Best Time:</strong> 2:30 PM – 6:00 PM • Famous for the Elephant Gathering.</p>
+            <a href="https://wa.me{{ whatsapp }}?text=Hi%20{{ guide_name }},%20I%20want%20to%20book%20a%20Minneriya%20Safari%20jeep." class="btn btn-whatsapp" target="_blank">🚙 Book Safari Jeep</a>
+        </div>
+        <div class="place-item card">
+            <span class="badge">WILDLIFE SAFARI</span>
+            <h2>🐆 Yala & Udawalawe National Parks</h2>
+            <p><strong>Best Time:</strong> 5:30 AM Morning Safari • Leopards & wild elephants.</p>
+            <a href="https://wa.me{{ whatsapp }}?text=Hi%20{{ guide_name }},%20I%20want%20info%20about%20Yala%20or%20Udawalawe%20Safari." class="btn btn-whatsapp" target="_blank">🚙 Book Southern Safari</a>
+        </div>
+        <div class="place-item card">
+            <span class="badge">SOUTH & EAST COAST</span>
+            <h2>🏰 Galle Dutch Fort & Mirissa Beach</h2>
+            <p><strong>Highlights:</strong> Sunset ramparts walk, whale watching & surfing.</p>
+            <a href="https://google.com" class="btn btn-map" target="_blank">📍 Open in Google Maps</a>
+        </div>
+        <div class="place-item card">
+            <span class="badge">EAST COAST</span>
+            <h2>🏖️ Trincomalee & Arugam Bay</h2>
+            <p><strong>Best Season:</strong> May to September • Snorkeling at Pigeon Island.</p>
+            <a href="https://google.com" class="btn btn-map" target="_blank">📍 Open in Google Maps</a>
+        </div>
+        <div class="card" style="border-left-color: #10b981;">
+            <h2>🚐 Custom Island-Wide Tour</h2>
+            <p>Want to visit any other city in Sri Lanka? Message {{ guide_name }} for a safe, custom transport plan.</p>
+            <a href="https://wa.me{{ whatsapp }}?text=Hi%20{{ guide_name }},%20I%20need%20a%20custom%20Sri%20Lanka%20tour%20plan." class="btn btn-whatsapp" target="_blank">💬 Plan My Custom Tour</a>
         </div>
     </div>
     <div id="tab-pay" class="tab-content">
@@ -282,7 +337,149 @@ HTML_TEMPLATE = """
 function payWa(){const n=document.getElementById("pn").value||"Guest";const sv=document.getElementById("ps").value||"Booking";const m="✅ PAYMENT RECEIPT | To BOC (91260362) | Name: "+n+" | Details: "+sv;window.open("https://wa.me/{{ whatsapp }}?text="+encodeURIComponent(m),"_blank");}
 function calcTukTuk() { const km = parseFloat(document.getElementById('km-input').value) || 0; const min = km > 0 ? Math.round(100 + (km * 90)) : 0; document.getElementById('tuktuk-result').innerText = km > 0 ? `Fair Price: LKR ${min} - ${min + 100}` : "Estimated Fare: LKR 0"; }
     function calcCurrency() { const r = parseFloat(document.getElementById('currency-type').value); const a = parseFloat(document.getElementById('amount-input').value) || 0; document.getElementById('currency-result').innerText = `Approx: LKR ${Math.round(a * r).toLocaleString()}`; }
+function filterPlaces() { let q = document.getElementById('place-search').value.toLowerCase(); document.querySelectorAll('.place-item').forEach(el => { el.style.display = el.innerText.toLowerCase().includes(q) ? 'block' : 'none'; }); }
 </script>
+
+<div style="text-align: center; margin: 25px auto; padding: 15px; border: 1px solid #ddd; border-radius: 12px; max-width: 260px; background: #ffffff; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+  <h4 style="margin-top: 0; margin-bottom: 10px; color: #333; font-family: sans-serif;">Share this Guide</h4>
+  <img id="page-qr" src="" alt="Page QR Code" style="width: 180px; height: 180px; border-radius: 8px;" />
+  <p style="font-size: 12px; color: #666; margin: 8px 0 12px; font-family: sans-serif;">Scan to open on another phone</p>
+  <a id="download-qr" href="" download="Sigiriya-Safe-Guide-QR.png" 
+     style="display: inline-block; padding: 8px 16px; background: #25D366; color: white; text-decoration: none; border-radius: 6px; font-size: 14px; font-weight: bold; font-family: sans-serif;">
+     Download QR
+  </a>
+</div>
+<script>
+  const currentUrl = encodeURIComponent(window.location.href);
+  const qrApiUrl = "https://qrserver.com" + currentUrl;
+  document.getElementById("page-qr").src = qrApiUrl;
+  document.getElementById("download-qr").href = qrApiUrl;
+</script>
+
+
+<div style="text-align: center; margin: 25px auto 80px auto; padding: 15px; border: 1px solid #ddd; border-radius: 12px; max-width: 260px; background: #ffffff; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+  <h4 style="margin-top: 0; margin-bottom: 10px; color: #333; font-family: sans-serif;">Share this Guide</h4>
+  <img src="https://qrserver.com" alt="Page QR Code" style="width: 180px; height: 180px; border-radius: 8px;" />
+  <p style="font-size: 12px; color: #666; margin: 8px 0 12px; font-family: sans-serif;">Scan to open on another phone</p>
+  <a href="https://qrserver.com" download="Sigiriya-Safe-Guide-QR.png" target="_blank"
+     style="display: inline-block; padding: 8px 16px; background: #25D366; color: white; text-decoration: none; border-radius: 6px; font-size: 14px; font-weight: bold; font-family: sans-serif;">
+     Download QR
+  </a>
+</div>
+
+<div style="max-width: 600px; margin: 20px auto; padding: 0 15px; font-family: sans-serif;">
+
+  <!-- 1. LIVE WEATHER -->
+  <div style="background: linear-gradient(135deg, #0284c7, #0369a1); color: white; padding: 18px; border-radius: 14px; margin-bottom: 20px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+      <h3 style="margin: 0; font-size: 18px;">🌦️ Live Weather</h3>
+      <select id="weather-city" onchange="fetchWeather()" style="padding: 6px 10px; border-radius: 8px; border: none; font-weight: bold; color: #0f172a;">
+        <option value="7.9570,80.7603">Sigiriya</option>
+        <option value="7.2906,80.6337">Kandy / Digana</option>
+        <option value="7.8742,80.6511">Dambulla</option>
+        <option value="6.8667,81.0466">Ella</option>
+        <option value="6.0535,80.2210">Galle</option>
+      </select>
+    </div>
+    <div id="weather-display" style="font-size: 15px; background: rgba(255,255,255,0.15); padding: 12px; border-radius: 10px;">Loading weather...</div>
+  </div>
+
+  <!-- 2. TOUR PACKAGES -->
+  <div style="background: #ffffff; border: 1px solid #e2e8f0; padding: 18px; border-radius: 14px; margin-bottom: 20px;">
+    <h3 style="margin-top: 0; color: #0f172a; font-size: 18px;">🚐 Popular Tour Packages</h3>
+    <div style="border-bottom: 1px solid #f1f5f9; padding-bottom: 10px; margin-bottom: 10px;">
+      <div style="font-weight: bold; color: #1e293b;">🏰 Sigiriya & Polonnaruwa Day Tour</div>
+      <div style="font-size: 13px; color: #64748b; margin: 4px 0;">Private A/C Car or Tuk-Tuk • Sunrise Climb + Ruins</div>
+      <button onclick="bookPackage('Sigiriya & Polonnaruwa Day Tour')" style="background: #16a34a; color: white; border: none; padding: 7px 14px; border-radius: 6px; font-size: 13px; font-weight: bold;">💬 Book via WhatsApp</button>
+    </div>
+    <div style="border-bottom: 1px solid #f1f5f9; padding-bottom: 10px; margin-bottom: 10px;">
+      <div style="font-weight: bold; color: #1e293b;">✈️ Airport Pickup / Drop (BIA)</div>
+      <div style="font-size: 13px; color: #64748b; margin: 4px 0;">Safe direct transfer to Sigiriya, Kandy, or anywhere</div>
+      <button onclick="bookPackage('Airport Pickup / Drop Transfer')" style="background: #16a34a; color: white; border: none; padding: 7px 14px; border-radius: 6px; font-size: 13px; font-weight: bold;">💬 Book via WhatsApp</button>
+    </div>
+    <div>
+      <div style="font-weight: bold; color: #1e293b;">🚂 Kandy to Ella Train + Luggage Transfer</div>
+      <div style="font-size: 13px; color: #64748b; margin: 4px 0;">Enjoy the train while your bags travel safely by car</div>
+      <button onclick="bookPackage('Kandy to Ella Luggage Transfer')" style="background: #16a34a; color: white; border: none; padding: 7px 14px; border-radius: 6px; font-size: 13px; font-weight: bold;">💬 Book via WhatsApp</button>
+    </div>
+  </div>
+
+  <!-- 3. TRIP PLANNER -->
+  <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 18px; border-radius: 14px; margin-bottom: 20px;">
+    <h3 style="margin-top: 0; color: #0f172a; font-size: 18px;">🗓️ Quick Trip Planner</h3>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+      <div>
+        <label style="font-size: 12px; color: #475569; font-weight: bold;">Days:</label>
+        <input type="number" id="plan-days" value="5" min="1" style="width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;">
+      </div>
+      <div>
+        <label style="font-size: 12px; color: #475569; font-weight: bold;">People:</label>
+        <input type="number" id="plan-people" value="2" min="1" style="width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;">
+      </div>
+    </div>
+    <input type="text" id="plan-places" placeholder="Places (e.g. Sigiriya, Safari, Kandy, Ella)" style="width: 100%; padding: 8px; margin-bottom: 10px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;">
+    <button onclick="sendTripPlan()" style="width: 100%; background: #0f172a; color: white; border: none; padding: 10px; border-radius: 8px; font-weight: bold;">🚀 Send Plan on WhatsApp</button>
+  </div>
+
+  <!-- 4. GUEST REVIEWS -->
+  <div style="background: #ffffff; border: 1px solid #e2e8f0; padding: 18px; border-radius: 14px; margin-bottom: 20px;">
+    <h3 style="margin-top: 0; color: #0f172a; font-size: 18px;">⭐ Traveler Reviews</h3>
+    <div id="reviews-list" style="margin-bottom: 12px;">
+      <div style="background: #f8fafc; padding: 10px; border-radius: 8px; margin-bottom: 8px;">
+        <div style="font-weight: bold; font-size: 14px;">⭐⭐⭐⭐⭐ Sarah & Tom (UK)</div>
+        <div style="font-size: 13px; color: #475569;">"Waruna was the best guide in Sigiriya! Very safe driving and fair prices."</div>
+      </div>
+      <div style="background: #f8fafc; padding: 10px; border-radius: 8px;">
+        <div style="font-weight: bold; font-size: 14px;">⭐⭐⭐⭐⭐ Lukas M. (Germany)</div>
+        <div style="font-size: 13px; color: #475569;">"Super helpful guide! Used this web app during our whole trip in Sri Lanka."</div>
+      </div>
+    </div>
+    <input type="text" id="rev-name" placeholder="Your Name & Country" style="width: 100%; padding: 8px; margin-bottom: 8px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;">
+    <textarea id="rev-text" rows="2" placeholder="Write your review..." style="width: 100%; padding: 8px; margin-bottom: 8px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;"></textarea>
+    <button onclick="addReview()" style="background: #2563eb; color: white; border: none; padding: 8px 14px; border-radius: 6px; font-size: 13px; font-weight: bold;">Post Review</button>
+  </div>
+</div>
+<script>
+async function fetchWeather() {
+  const c = document.getElementById("weather-city").value.split(",");
+  const d = document.getElementById("weather-display");
+  try {
+    const r = await fetch(`https://open-meteo.com{c[0]}&longitude=${c[1]}&current_weather=true`);
+    const data = await r.json();
+    const t = data.current_weather.temperature;
+    const w = data.current_weather.windspeed;
+    d.innerHTML = `<div style="font-size:20px;font-weight:bold;">☀️ ${t}°C</div><div style="font-size:13px;">💨 Wind: ${w} km/h • Live Update</div>`;
+  } catch (e) { d.innerHTML = "⚠️ Weather unavailable"; }
+}
+fetchWeather();
+
+function getWa() {
+  const l = document.querySelector("a[href*='wa.me/']");
+  if (l) { const m = l.href.match(/wa\.me\/(\d+)/); if (m) return `https://wa.me{m[1]}?text=`; }
+  return "https://wa.me";
+}
+function bookPackage(p) {
+  window.open(getWa() + encodeURIComponent("Ayubowan Waruna! I want to book: " + p), "_blank");
+}
+function sendTripPlan() {
+  const d = document.getElementById("plan-days").value;
+  const p = document.getElementById("plan-people").value;
+  const pl = document.getElementById("plan-places").value || "Flexible";
+  window.open(getWa() + encodeURIComponent(`Ayubowan Waruna! Trip Plan: ${d} Days, ${p} People, Places: ${pl}`), "_blank");
+}
+function addReview() {
+  const n = document.getElementById("rev-name").value.trim();
+  const t = document.getElementById("rev-text").value.trim();
+  if (!n || !t) return alert("Please enter name and review");
+  const div = document.createElement("div");
+  div.style = "background:#f0fdf4;border:1px solid #bbf7d0;padding:10px;border-radius:8px;margin-bottom:8px;";
+  div.innerHTML = `<div style="font-weight:bold;font-size:14px;">⭐⭐⭐⭐⭐ ${n}</div><div style="font-size:13px;">"${t}"</div>`;
+  document.getElementById("reviews-list").prepend(div);
+  document.getElementById("rev-name").value = "";
+  document.getElementById("rev-text").value = "";
+}
+</script>
+
 </body>
 </html>
 """
