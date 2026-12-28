@@ -52,10 +52,10 @@ input,select{width:100%;padding:10px;margin:6px 0;border:1px solid #cbd5e1;borde
 <option value="Ella">📍 Area: Ella (ඇල්ල)</option>
 <option value="Galle">📍 Area: Galle (ගාල්ල)</option></select>
 <div class="lg">
-<button class="lb" onclick="go("en")">🇬🇧 English</button>
-<button class="lb" onclick="go("si")">🇱🇰 සිංහල</button>
-<button class="lb" onclick="go("fr")">🇫🇷 Français</button>
-<button class="lb" onclick="go("de")">🇩🇪 Deutsch</button></div></div>
+<button class="lb" onclick="this.parentElement.parentElement.style.display='none'">🇬🇧 English</button>
+<button class="lb" onclick="this.parentElement.parentElement.style.display='none'">🇱🇰 සිංහල</button>
+<button class="lb" onclick="this.parentElement.parentElement.style.display='none'">🇫🇷 Français</button>
+<button class="lb" onclick="this.parentElement.parentElement.style.display='none'">🇩🇪 Deutsch</button></div></div>
 <header><h1>🦁 Sri Lanka Safe Guide 2027</h1><p>Guide: {{ guide_name }} • <span id="hc">Sigiriya</span></p>
 <button class="rl" onclick="document.getElementById('ov').classList.remove('hide')">🌐 Lang</button></header>
 <div class="sb"><span id="gps">📍 GPS: Locating...</span><span id="bat">🔋 Battery: --%</span></div>
