@@ -117,7 +117,7 @@ HTML_TEMPLATE = """
                 💡 <strong>Local Tip:</strong> Climb Sigiriya Lion Rock early at 6:30 AM to avoid heat and crowds.
             </div>
             <button class="btn btn-voice" onclick="playWelcome()">🔊 Listen to Audio Welcome</button>
-            <a id="wa-main-link" href="https://wa.me{{ whatsapp }}?text=Ayubowan%20{{ guide_name }}!%20I%20need%20help%20in%20Sri%20Lanka." class="btn btn-whatsapp" target="_blank">
+            <a id="wa-main-link" href="https://wa.me/{{ whatsapp }}?text=Ayubowan%20{{ guide_name }}!%20I%20need%20help%20in%20Sri%20Lanka." class="btn btn-whatsapp" target="_blank">
                 <span id="txt-wa-btn">💬 Chat with {{ guide_name }} on WhatsApp</span>
             </a>
         </div>
@@ -128,7 +128,7 @@ HTML_TEMPLATE = """
             <p><strong>📍 Location:</strong> Sigiriya Road, Inamaluwa / Sigiriya</p>
             <div class="grid-2">
                 <a href="https://google.com" class="btn btn-map" target="_blank">🗺️ Google Maps</a>
-                <a href="https://wa.me{{ whatsapp }}?text=Hi%20{{ guide_name }},%20I%20want%20to%20visit%20Rathnayaka%20Wood%20Carving%20Showroom." class="btn btn-whatsapp" target="_blank">🚗 Free Visit</a>
+                <a href="https://wa.me/{{ whatsapp }}?text=Hi%20{{ guide_name }},%20I%20want%20to%20visit%20Rathnayaka%20Wood%20Carving%20Showroom." class="btn btn-whatsapp" target="_blank">🚗 Free Visit</a>
             </div>
         </div>
         <div class="card" style="border-left-color: #dc2626;">
@@ -156,7 +156,7 @@ HTML_TEMPLATE = """
         <div class="card">
             <h2>🐘 Minneriya Elephant Safari</h2>
             <p><strong>Best Time:</strong> 2:30 PM – 6:00 PM</p>
-            <a href="https://wa.me{{ whatsapp }}?text=Hi%20{{ guide_name }},%20I%20want%20to%20book%20a%20Safari%20jeep." class="btn btn-whatsapp" target="_blank">🚙 Book Trusted Safari Jeep</a>
+            <a href="https://wa.me/{{ whatsapp }}?text=Hi%20{{ guide_name }},%20I%20want%20to%20book%20a%20Safari%20jeep." class="btn btn-whatsapp" target="_blank">🚙 Book Trusted Safari Jeep</a>
         </div>
     </div>
     <div id="tab-pay" class="tab-content">
@@ -261,7 +261,7 @@ HTML_TEMPLATE = """
         document.getElementById('txt-welcome-head').innerHTML = t.head;
         document.getElementById('txt-welcome-desc').innerHTML = t.desc;
         document.getElementById('txt-wa-btn').innerText = t.wa;
-        document.getElementById('wa-main-link').href = `https://wa.me{{ whatsapp }}?text=${encodeURIComponent(`Ayubowan {{ guide_name }}! I am in ${city} and need assistance.`)}`;
+        document.getElementById('wa-main-link').href = `https://wa.me/{{ whatsapp }}?text=${encodeURIComponent(`Ayubowan {{ guide_name }}! I am in ${city} and need assistance.`)}`;
         return t.voice;
     }
     function startApp(lang) { selectedLang = lang; const v = updateTexts(); document.getElementById('welcome-overlay').classList.add('hidden'); speakText(v); }
@@ -277,9 +277,9 @@ HTML_TEMPLATE = """
     }
     let autoDetected = false;
     if ("geolocation" in navigator) { navigator.geolocation.watchPosition(p => { currentLat = p.coords.latitude.toFixed(5); currentLon = p.coords.longitude.toFixed(5); document.getElementById('gps-status').innerText = `📍 GPS: ${currentLat}, ${currentLon}`; if (!autoDetected) { detectNearestCity(p.coords.latitude, p.coords.longitude); autoDetected = true; } }, () => { document.getElementById('gps-status').innerText = "📍 GPS: Enable Location"; }); }
-    function sendSOS() { let loc = currentLat ? `https://google.com{currentLat},${currentLon}` : "Location not enabled"; window.open(`https://wa.me{{ whatsapp }}?text=${encodeURIComponent(`🚨 SOS HELP NEEDED! Hi {{ guide_name }}, I need help near ${selectedCity}. GPS: ${loc}`)}`, '_blank'); }
+    function sendSOS() { let loc = currentLat ? `https://google.com{currentLat},${currentLon}` : "Location not enabled"; window.open(`https://wa.me/{{ whatsapp }}?text=${encodeURIComponent(`🚨 SOS HELP NEEDED! Hi {{ guide_name }}, I need help near ${selectedCity}. GPS: ${loc}`)}`, '_blank'); }
     function cp(id,b){navigator.clipboard.writeText(document.getElementById(id).innerText).then(()=>{b.innerText="✅ Copied!";setTimeout(()=>b.innerText="📋 Copy",2000);});}
-function payWa(){const n=document.getElementById("pn").value||"Guest";const sv=document.getElementById("ps").value||"Booking";const m="✅ PAYMENT RECEIPT | To BOC (91260362) | Name: "+n+" | Details: "+sv;window.open("https://wa.me{{ whatsapp }}?text="+encodeURIComponent(m),"_blank");}
+function payWa(){const n=document.getElementById("pn").value||"Guest";const sv=document.getElementById("ps").value||"Booking";const m="✅ PAYMENT RECEIPT | To BOC (91260362) | Name: "+n+" | Details: "+sv;window.open("https://wa.me/{{ whatsapp }}?text="+encodeURIComponent(m),"_blank");}
 function calcTukTuk() { const km = parseFloat(document.getElementById('km-input').value) || 0; const min = km > 0 ? Math.round(100 + (km * 90)) : 0; document.getElementById('tuktuk-result').innerText = km > 0 ? `Fair Price: LKR ${min} - ${min + 100}` : "Estimated Fare: LKR 0"; }
     function calcCurrency() { const r = parseFloat(document.getElementById('currency-type').value); const a = parseFloat(document.getElementById('amount-input').value) || 0; document.getElementById('currency-result').innerText = `Approx: LKR ${Math.round(a * r).toLocaleString()}`; }
 </script>
