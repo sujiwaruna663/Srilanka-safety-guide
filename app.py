@@ -13,14 +13,14 @@ BANK_SWIFT = "BCEYLKLX"
 HTML_TEMPLATE = """
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><link href="https://googleapis.com" rel="stylesheet">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sri Lanka Safe Guide 2027 - Waruna</title>
     <style>
         :root { --primary: #d97706; --secondary: #1e293b; --accent: #10b981; --danger: #ef4444; --bg: #f1f5f9; }
         * { box-sizing: border-box; }
-        body { font-family: 'Segoe UI', system-ui, sans-serif; margin: 0; padding: 0; background-color: var(--bg); color: #1e293b; padding-bottom: 75px; }
+        * { font-family: "Poppins", "Noto Sans Sinhala", sans-serif !important; } body { font-family: 'Segoe UI', system-ui, sans-serif; margin: 0; padding: 0; background-color: var(--bg); color: #1e293b; padding-bottom: 75px; }
         #welcome-overlay { position: fixed; inset: 0; background: linear-gradient(160deg, #451a03 0%, #92400e 50%, #d97706 100%); z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; text-align: center; padding: 20px; transition: opacity 0.5s, visibility 0.5s; }
         #welcome-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
         .ai-avatar-box { position: relative; width: 165px; height: 165px; border-radius: 50%; padding: 5px; background: linear-gradient(45deg, #fbbf24, #ffffff, #f59e0b); box-shadow: 0 15px 35px rgba(0,0,0,0.4); margin-bottom: 12px; animation: ayubowanGreet 3s ease-in-out infinite; }
