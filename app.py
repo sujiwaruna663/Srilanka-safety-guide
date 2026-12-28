@@ -1,270 +1,130 @@
 from flask import Flask, render_template_string
-
 app = Flask(__name__)
-
 GUIDE_NAME = "Waruna"
 WHATSAPP_NUMBER = "94767530693"
-
-HTML_TEMPLATE = """
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sri Lanka Safe Guide 2027 - Waruna</title>
-    <style>
-        :root { --primary: #d97706; --secondary: #1e293b; --accent: #10b981; --danger: #ef4444; --bg: #f1f5f9; }
-        * { box-sizing: border-box; }
-        body { font-family: 'Segoe UI', system-ui, sans-serif; margin: 0; padding: 0; background-color: var(--bg); color: #1e293b; padding-bottom: 75px; }
-        #welcome-overlay { position: fixed; inset: 0; background: linear-gradient(160deg, #451a03 0%, #92400e 50%, #d97706 100%); z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; text-align: center; padding: 20px; transition: opacity 0.5s, visibility 0.5s; }
-        #welcome-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-        .ai-avatar-box { position: relative; width: 165px; height: 165px; border-radius: 50%; padding: 5px; background: linear-gradient(45deg, #fbbf24, #ffffff, #f59e0b); box-shadow: 0 15px 35px rgba(0,0,0,0.4); margin-bottom: 12px; animation: ayubowanGreet 3s ease-in-out infinite; }
-        .ai-avatar-box img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
-        .namaste-badge { position: absolute; bottom: -5px; right: 5px; background: #fff; color: #92400e; font-size: 1.6rem; width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.3); animation: handsPulse 2s ease-in-out infinite; }
-        @keyframes ayubowanGreet { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-7px) scale(1.03); } }
-        @keyframes handsPulse { 0%, 100% { transform: scale(1) rotate(0deg); } 50% { transform: scale(1.15) rotate(-6deg); } }
-        .welcome-title { font-size: 1.8rem; font-weight: 800; margin: 4px 0; }
-        .welcome-sub { font-size: 0.95rem; opacity: 0.95; max-width: 340px; margin: 0 auto 14px; line-height: 1.4; }
-        .city-select-splash { width: 100%; max-width: 340px; padding: 11px; border-radius: 10px; border: 2px solid #fbbf24; font-size: 1rem; font-weight: bold; color: #78350f; background: white; margin-bottom: 14px; text-align: center; }
-        .lang-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; max-width: 340px; }
-        .lang-btn { background: rgba(255, 255, 255, 0.95); color: #78350f; border: none; padding: 12px 10px; border-radius: 12px; font-size: 0.95rem; font-weight: 700; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
-        header { background: linear-gradient(135deg, #78350f, #d97706); color: white; padding: 15px; text-align: center; position: relative; }
-        header h1 { margin: 0; font-size: 1.45rem; }
-        header p { margin: 4px 0 0; font-size: 0.85rem; }
-        .reopen-lang { position: absolute; top: 14px; right: 12px; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4); color: white; padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; cursor: pointer; }
-        .status-bar { display: flex; justify-content: space-between; background: #1e293b; color: #f8fafc; padding: 8px 12px; font-size: 0.8rem; font-weight: 600; }
-        .city-bar { background: #fef3c7; padding: 8px 12px; display: flex; align-items: center; justify-content: center; gap: 8px; border-bottom: 1px solid #fde68a; }
-        .city-bar select { width: auto; padding: 5px 10px; margin: 0; border-radius: 6px; border: 1px solid #d97706; font-weight: bold; color: #92400e; background: white; }
-        .container { max-width: 600px; margin: 12px auto; padding: 0 12px; }
-        .tab-content { display: none; }
-        .tab-content.active { display: block; }
-        .card { background: white; border-radius: 14px; padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); border-left: 5px solid var(--primary); }
-        .card h2 { margin: 0 0 10px 0; font-size: 1.15rem; color: var(--secondary); }
-        .card p { margin: 6px 0; font-size: 0.92rem; line-height: 1.5; color: #475569; }
-        .btn { display: block; width: 100%; padding: 12px; border: none; border-radius: 10px; font-size: 0.95rem; font-weight: bold; text-align: center; text-decoration: none; cursor: pointer; margin-top: 10px; }
-        .btn-whatsapp { background-color: #25D366; color: white; }
-        .btn-voice { background-color: var(--secondary); color: white; }
-        .btn-map { background-color: #3b82f6; color: white; }
-        .btn-sos { background-color: #dc2626; color: white; }
-        .btn-danger { background-color: var(--danger); color: white; margin-bottom: 6px; padding: 10px; font-size: 0.85rem; }
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-        input, select { width: 100%; padding: 10px; margin: 6px 0; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; }
-        .result-box { background: #fef3c7; padding: 12px; border-radius: 8px; font-weight: bold; text-align: center; margin-top: 8px; color: #92400e; }
-        .badge { display: inline-block; background: #fef3c7; color: #b45309; padding: 3px 8px; border-radius: 6px; font-size: 0.75rem; font-weight: bold; margin-bottom: 6px; }
-        .phrase-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #e2e8f0; }
-        .speak-btn { background: #e2e8f0; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; }
-        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; display: flex; justify-content: space-around; padding: 8px 0; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); z-index: 1000; }
-        .nav-item { background: none; border: none; color: #64748b; font-size: 0.75rem; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
-        .nav-item.active { color: var(--primary); }
-        .nav-icon { font-size: 1.3rem; }
-    </style>
-</head>
-<body>
-<div id="welcome-overlay">
-    <div class="ai-avatar-box">
-        <img src="https://unsplash.com" alt="Ayubowan Greeting">
-        <div class="namaste-badge">🙏</div>
-    </div>
-    <div class="welcome-title" id="splash-title">🙏 Ayubowan!</div>
-    <p class="welcome-sub" id="splash-sub">ආයුබෝවන්! සීගිරිය සංචාරක මාර්ගෝපදේශක 2027 වෙත සාදරයෙන් පිළිගනිමු.</p>
-    <select id="splash-city" class="city-select-splash" onchange="syncCity(this.value)">
-        <option value="Sigiriya">📍 Area: Sigiriya (සීගිරිය)</option>
-        <option value="Kandy">📍 Area: Kandy / Digana (මහනුවර)</option>
-        <option value="Dambulla">📍 Area: Dambulla (දඹුල්ල)</option>
-        <option value="Polonnaruwa">📍 Area: Polonnaruwa (පොළොන්නරුව)</option>
-        <option value="Ella">📍 Area: Ella (ඇල්ල)</option>
-        <option value="Galle">📍 Area: Galle (ගාල්ල)</option>
-    </select>
-    <div class="lang-grid">
-        <button class="lang-btn" onclick="startApp('en')">🇬🇧 English</button>
-        <button class="lang-btn" onclick="startApp('si')">🇱🇰 සිංහල</button>
-        <button class="lang-btn" onclick="startApp('fr')">🇫🇷 Français</button>
-        <button class="lang-btn" onclick="startApp('de')">🇩🇪 Deutsch</button>
-    </div>
-</div>
-<header>
-    <h1>🦁 Sri Lanka Safe Guide 2027</h1>
-    <p>Guide: {{ guide_name }} • <span id="header-city">Sigiriya</span></p>
-    <button class="reopen-lang" onclick="document.getElementById('welcome-overlay').classList.remove('hidden')">🌐 Lang</button>
-</header>
-<div class="status-bar">
-    <span id="gps-status">📍 GPS: Locating...</span>
-    <span id="battery-status">🔋 Battery: --%</span>
-</div>
-<div class="city-bar">
-    <span style="font-size:0.85rem; font-weight:bold; color:#78350f;">🗺️ Area:</span>
-    <select id="main-city" onchange="syncCity(this.value)">
-        <option value="Sigiriya">Sigiriya</option>
-        <option value="Kandy">Kandy / Digana</option>
-        <option value="Dambulla">Dambulla</option>
-        <option value="Polonnaruwa">Polonnaruwa</option>
-        <option value="Ella">Ella</option>
-        <option value="Galle">Galle</option>
-    </select>
-</div>
-<div class="container">
-    <div id="tab-home" class="tab-content active">
-        <div class="card">
-            <span class="badge">VERIFIED LOCAL GUIDE 2027</span>
-            <h2 id="txt-welcome-head">👋 Ayubowan! Welcome to Sigiriya</h2>
-            <p id="txt-welcome-desc">I'm <strong>{{ guide_name }}</strong>. Whether you need safe transport, safari bookings, or emergency assistance in Sigiriya, I'm just one tap away.</p>
-            <div id="city-tip-box" style="background:#fffbeb; border:1px solid #fcd34d; padding:10px; border-radius:8px; font-size:0.85rem; color:#92400e; margin-top:8px;">
-                💡 <strong>Local Tip:</strong> Climb Sigiriya Lion Rock early at 6:30 AM to avoid heat and crowds.
-            </div>
-            <button class="btn btn-voice" onclick="playWelcome()">🔊 Listen to Audio Welcome</button>
-            <a id="wa-main-link" href="https://wa.me{{ whatsapp }}?text=Ayubowan%20{{ guide_name }}!%20I%20need%20help%20in%20Sri%20Lanka." class="btn btn-whatsapp" target="_blank">
-                <span id="txt-wa-btn">💬 Chat with {{ guide_name }} on WhatsApp</span>
-            </a>
-        </div>
-        <div class="card" style="border-left-color: #10b981;">
-            <span class="badge" style="background:#d1fae5; color:#065f46;">FEATURED ART & CRAFT</span>
-            <h2>🪵 Rathnayaka Wood Carving Showroom</h2>
-            <p>Experience authentic Sri Lankan craftsmanship! Explore traditional masks, ebony elephants, and handcrafted souvenirs.</p>
-            <p><strong>📍 Location:</strong> Sigiriya Road, Inamaluwa / Sigiriya</p>
-            <div class="grid-2">
-                <a href="https://google.com" class="btn btn-map" target="_blank">🗺️ Google Maps</a>
-                <a href="https://wa.me{{ whatsapp }}?text=Hi%20{{ guide_name }},%20I%20want%20to%20visit%20Rathnayaka%20Wood%20Carving%20Showroom." class="btn btn-whatsapp" target="_blank">🚗 Free Visit</a>
-            </div>
-        </div>
-        <div class="card" style="border-left-color: #dc2626;">
-            <h2>🆘 Live GPS SOS Alert</h2>
-            <p>Lost or in trouble? Send your exact live GPS coordinates directly to {{ guide_name }} via WhatsApp.</p>
-            <button class="btn btn-sos" onclick="sendSOS()">🚨 Send Live Location SOS on WhatsApp</button>
-        </div>
-    </div>
-    <div id="tab-places" class="tab-content">
-        <div class="card">
-            <h2>🏰 Sigiriya Lion Rock Fortress</h2>
-            <p><strong>Best Time:</strong> 6:30 AM • <strong>Ticket:</strong> ~$35 USD (SAARC ~$15)</p>
-            <a href="https://google.com" class="btn btn-map" target="_blank">📍 Open in Google Maps</a>
-        </div>
-        <div class="card">
-            <h2>⛰️ Pidurangala Rock</h2>
-            <p><strong>Best Time:</strong> 5:30 AM (Sunrise) • <strong>Ticket:</strong> ~LKR 1,000</p>
-            <a href="https://google.com" class="btn btn-map" target="_blank">📍 Open in Google Maps</a>
-        </div>
-        <div class="card">
-            <h2>🛕 Temple of the Sacred Tooth Relic (Kandy)</h2>
-            <p><strong>Note:</strong> Cover shoulders and knees, remove shoes before entering.</p>
-            <a href="https://google.com" class="btn btn-map" target="_blank">📍 Open in Google Maps</a>
-        </div>
-        <div class="card">
-            <h2>🐘 Minneriya Elephant Safari</h2>
-            <p><strong>Best Time:</strong> 2:30 PM – 6:00 PM</p>
-            <a href="https://wa.me{{ whatsapp }}?text=Hi%20{{ guide_name }},%20I%20want%20to%20book%20a%20Safari%20jeep." class="btn btn-whatsapp" target="_blank">🚙 Book Trusted Safari Jeep</a>
-        </div>
-    </div>
-    <div id="tab-tools" class="tab-content">
-        <div class="card">
-            <h2>🛺 Tuk-Tuk Fair Fare Estimator</h2>
-            <input type="number" id="km-input" placeholder="Distance in km (e.g., 5)" oninput="calcTukTuk()">
-            <div class="result-box" id="tuktuk-result">Estimated Fare: LKR 0</div>
-        </div>
-        <div class="card">
-            <h2>💱 Currency Converter to LKR</h2>
-            <select id="currency-type" onchange="calcCurrency()">
-                <option value="300">🇺🇸 USD ($1 ≈ 300 LKR)</option>
-                <option value="325">🇪🇺 EUR (€1 ≈ 325 LKR)</option>
-                <option value="380">🇬🇧 GBP (£1 ≈ 380 LKR)</option>
-                <option value="195">🇦🇺 AUD ($1 ≈ 195 LKR)</option>
-            </select>
-            <input type="number" id="amount-input" placeholder="Enter amount" oninput="calcCurrency()">
-            <div class="result-box" id="currency-result">Approx: LKR 0</div>
-        </div>
-        <div class="card">
-            <h2>🗣️ Useful Sinhala Phrases</h2>
-            <div class="phrase-item"><div><strong>Ayubowan</strong><br><small>Hello / May you live long</small></div><button class="speak-btn" onclick="speakText('Ayubowan')">🔊</button></div>
-            <div class="phrase-item"><div><strong>Bohoma Isthuthi</strong><br><small>Thank you very much</small></div><button class="speak-btn" onclick="speakText('Bohoma Isthuthi')">🔊</button></div>
-            <div class="phrase-item"><div><strong>Meeka Keeyada?</strong><br><small>How much is this?</small></div><button class="speak-btn" onclick="speakText('Meeka Keeyada')">🔊</button></div>
-        </div>
-    </div>
-    <div id="tab-safety" class="tab-content">
-        <div class="card" style="border-left-color: var(--danger);">
-            <h2>🚨 Sri Lanka Emergency Hotlines</h2>
-            <div class="grid-2">
-                <a href="tel:1912" class="btn btn-danger">👮 Tourist Police (1912)</a>
-                <a href="tel:1990" class="btn btn-danger">🚑 Ambulance (1990)</a>
-                <a href="tel:119" class="btn btn-danger">🚓 Police (119)</a>
-                <a href="tel:110" class="btn btn-danger">🔥 Fire & Rescue (110)</a>
-            </div>
-        </div>
-        <div class="card">
-            <h2>🛡️ Traveler Safety Tips</h2>
-            <p>• <strong>Temple Dress:</strong> Cover shoulders & knees, remove shoes.<br>
-            • <strong>Wild Elephants:</strong> Avoid walking alone on dark roads after 6:30 PM.<br>
-            • <strong>Hydration:</strong> Always carry water when climbing rocks.</p>
-        </div>
-    </div>
-</div>
-<nav class="bottom-nav">
-    <button class="nav-item active" onclick="switchTab('home', this)"><span class="nav-icon">🏠</span>Home</button>
-    <button class="nav-item" onclick="switchTab('places', this)"><span class="nav-icon">🗺️</span>Places</button>
-    <button class="nav-item" onclick="switchTab('tools', this)"><span class="nav-icon">🧮</span>Tools</button>
-    <button class="nav-item" onclick="switchTab('safety', this)"><span class="nav-icon">🚨</span>Safety</button>
-</nav>
+BANK_NAME = "Bank of Ceylon (BOC)"
+BANK_ACCOUNT_NAME = "GWN Rathnayaka"
+BANK_ACCOUNT_NO = "91260362"
+BANK_BRANCH = "Teldeniya"
+BANK_SWIFT = "BCEYLKLX"
+HTML = """<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sri Lanka Safe Guide 2027 - {{ guide_name }}</title><style>
+:root{--p:#d97706;--s:#1e293b;--a:#10b981;--d:#ef4444;--bg:#f1f5f9}
+*{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;background:var(--bg);color:#1e293b;padding-bottom:75px}
+#ov{position:fixed;inset:0;background:linear-gradient(160deg,#451a03,#92400e,#d97706);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:20px}
+#ov.hide{display:none}
+.av{width:130px;height:130px;border-radius:50%;border:4px solid #fbbf24;overflow:hidden;margin-bottom:10px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:4rem}
+.sel{width:100%;max-width:320px;padding:10px;border-radius:10px;border:2px solid #fbbf24;font-weight:bold;color:#78350f;margin-bottom:12px}
+.lg{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:320px}
+.lb{background:#fff;color:#78350f;border:none;padding:12px;border-radius:10px;font-weight:700;cursor:pointer}
+header{background:linear-gradient(135deg,#78350f,#d97706);color:#fff;padding:14px;text-align:center;position:relative}
+header h1{margin:0;font-size:1.35rem}header p{margin:4px 0 0;font-size:0.85rem}
+.rl{position:absolute;top:12px;right:10px;background:rgba(255,255,255,0.2);border:1px solid #fff;color:#fff;padding:4px 8px;border-radius:6px;font-size:0.75rem}
+.sb{display:flex;justify-content:space-between;background:#1e293b;color:#fff;padding:8px 12px;font-size:0.8rem}
+.cb{background:#fef3c7;padding:8px;text-align:center;border-bottom:1px solid #fde68a}
+.cb select{width:auto;padding:4px 8px;border-radius:6px;border:1px solid #d97706;font-weight:bold;color:#92400e}
+.ct{max-width:600px;margin:12px auto;padding:0 12px}
+.tc{display:none}.tc.act{display:block}
+.cd{background:#fff;border-radius:14px;padding:15px;margin-bottom:12px;box-shadow:0 2px 6px rgba(0,0,0,0.06);border-left:5px solid var(--p)}
+.cd h2{margin:0 0 8px;font-size:1.1rem;color:var(--s)}.cd p{margin:6px 0;font-size:0.9rem;line-height:1.4;color:#475569}
+.btn{display:block;width:100%;padding:12px;border:none;border-radius:10px;font-size:0.95rem;font-weight:bold;text-align:center;text-decoration:none;cursor:pointer;margin-top:8px}
+.bw{background:#25D366;color:#fff}.bv{background:var(--s);color:#fff}.bm{background:#3b82f6;color:#fff}.bs{background:#dc2626;color:#fff}
+.bd{background:var(--d);color:#fff;padding:10px;font-size:0.85rem;margin-top:0}
+.bc{background:#f59e0b;color:#451a03;padding:6px 10px;border:none;border-radius:6px;font-weight:bold;font-size:0.8rem}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+input,select{width:100%;padding:10px;margin:6px 0;border:1px solid #cbd5e1;border-radius:8px;font-size:0.95rem}
+.rb{background:#fef3c7;padding:10px;border-radius:8px;font-weight:bold;text-align:center;margin-top:8px;color:#92400e}
+.br{display:flex;justify-content:space-between;align-items:center;background:#f8fafc;padding:10px;border-radius:8px;border:1px solid #e2e8f0;margin-bottom:8px}
+.bl{font-size:0.75rem;color:#64748b;display:block}.bval{font-size:0.95rem;font-weight:bold;color:#0f172a}
+.bg{display:inline-block;background:#fef3c7;color:#b45309;padding:3px 8px;border-radius:6px;font-size:0.72rem;font-weight:bold;margin-bottom:6px}
+.pi{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #e2e8f0}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:8px 0;box-shadow:0 -2px 8px rgba(0,0,0,0.1);z-index:1000}
+.ni{background:none;border:none;color:#64748b;font-size:0.72rem;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px}
+.ni.act{color:var(--p)}.nic{font-size:1.2rem}
+</style></head><body>
+HTML += """<div id="ov"><div class="av">🙏</div><h2 id="st">Ayubowan!</h2>
+<p id="ss">ආයුබෝවන්! සීගිරිය සංචාරක මාර්ගෝපදේශක 2027 වෙත සාදරයෙන් පිළිගනිමු.</p>
+<select id="sc" class="sel" onchange="sync(this.value)">
+<option value="Sigiriya">📍 Area: Sigiriya (සීගිරිය)</option>
+<option value="Kandy">📍 Area: Kandy / Digana (මහනුවර)</option>
+<option value="Dambulla">📍 Area: Dambulla (දඹුල්ල)</option>
+<option value="Polonnaruwa">📍 Area: Polonnaruwa (පොළොන්නරුව)</option>
+<option value="Ella">📍 Area: Ella (ඇල්ල)</option>
+<option value="Galle">📍 Area: Galle (ගාල්ල)</option></select>
+<div class="lg">
+<button class="lb" onclick="go('en')">🇬🇧 English</button>
+<button class="lb" onclick="go('si')">🇱🇰 සිංහල</button>
+<button class="lb" onclick="go('fr')">🇫🇷 Français</button>
+<button class="lb" onclick="go('de')">🇩🇪 Deutsch</button></div></div>
+<header><h1>🦁 Sri Lanka Safe Guide 2027</h1><p>Guide: {{ guide_name }} • <span id="hc">Sigiriya</span></p>
+<button class="rl" onclick="document.getElementById('ov').classList.remove('hide')">🌐 Lang</button></header>
+<div class="sb"><span id="gps">📍 GPS: Locating...</span><span id="bat">🔋 Battery: --%</span></div>
+<div class="cb"><b>🗺️ Area:</b> <select id="mc" onchange="sync(this.value)">
+<option value="Sigiriya">Sigiriya</option><option value="Kandy">Kandy / Digana</option>
+<option value="Dambulla">Dambulla</option><option value="Polonnaruwa">Polonnaruwa</option>
+<option value="Ella">Ella</option><option value="Galle">Galle</option></select></div>
+<div class="ct"><div id="t-home" class="tc act"><div class="cd"><span class="bg">VERIFIED LOCAL GUIDE 2027</span>
+<h2 id="wh">👋 Ayubowan! Welcome to Sigiriya</h2>
+<p id="wd">I am <b>{{ guide_name }}</b>. Need safe transport, safari bookings, or emergency help? I am one tap away.</p>
+<div id="tip" style="background:#fffbeb;border:1px solid #fcd34d;padding:8px;border-radius:8px;font-size:0.85rem;color:#92400e">💡 <b>Local Tip:</b> Climb Sigiriya Lion Rock early at 6:30 AM.</div>
+<button class="btn bv" onclick="playW()">🔊 Listen to Audio Welcome</button>
+<a id="wal" href="https://wa.me{{ whatsapp }}?text=Ayubowan%20{{ guide_name }}!" class="btn bw" target="_blank"><span id="wab">💬 Chat with {{ guide_name }} on WhatsApp</span></a></div>
+<div class="cd" style="border-left-color:#10b981"><span class="bg" style="background:#d1fae5;color:#065f46">FEATURED ART & CRAFT</span>
+<h2>🪵 Rathnayaka Wood Carving Showroom</h2><p>Authentic Sri Lankan masks, ebony elephants & handcrafted souvenirs.</p>
+<p><b>📍 Location:</b> Sigiriya Road, Inamaluwa / Sigiriya</p><div class="g2">
+<a href="https://google.com" class="btn bm" target="_blank">🗺️ Google Maps</a>
+<a href="https://wa.me{{ whatsapp }}?text=Hi%20{{ guide_name }},%20visit%20Wood%20Carving" class="btn bw" target="_blank">🚗 Free Visit</a></div></div>
+<div class="cd" style="border-left-color:#dc2626"><h2>🆘 Live GPS SOS Alert</h2><p>Send your exact live GPS coordinates to {{ guide_name }} via WhatsApp.</p>
+<button class="btn bs" onclick="sos()">🚨 Send Live Location SOS</button></div></div>
+HTML += """<div id="t-places" class="tc">
+<div class="cd"><h2>🏰 Sigiriya Lion Rock</h2><p><b>Best Time:</b> 6:30 AM • <b>Ticket:</b> ~$35 USD</p><a href="https://google.com" class="btn bm" target="_blank">📍 Google Maps</a></div>
+<div class="cd"><h2>⛰️ Pidurangala Rock</h2><p><b>Best Time:</b> 5:30 AM • <b>Ticket:</b> ~LKR 1,000</p><a href="https://google.com" class="btn bm" target="_blank">📍 Google Maps</a></div>
+<div class="cd"><h2>🛕 Temple of the Tooth (Kandy)</h2><p>Cover shoulders & knees, remove shoes.</p><a href="https://google.com" class="btn bm" target="_blank">📍 Google Maps</a></div>
+<div class="cd"><h2>🐘 Minneriya Safari</h2><p><b>Best Time:</b> 2:30 PM – 6:00 PM</p><a href="https://wa.me{{ whatsapp }}?text=Book%20Safari%20Jeep" class="btn bw" target="_blank">🚙 Book Safari Jeep</a></div></div>
+<div id="t-pay" class="tc"><div class="cd" style="border-left-color:#0284c7"><span class="bg" style="background:#e0f2fe;color:#0369a1">OFFICIAL BANK TRANSFER</span>
+<h2>🏦 Direct Bank / Wise Payment</h2><p>Transfer directly to my official Sri Lankan bank account:</p>
+<div class="br"><div><span class="bl">Bank Name</span><span class="bval">{{ bank_name }}</span></div></div>
+<div class="br"><div><span class="bl">Account Holder Name</span><span class="bval" id="cn">{{ bank_acc_name }}</span></div><button class="bc" onclick="cp('cn',this)">📋 Copy</button></div>
+<div class="br"><div><span class="bl">Account Number</span><span class="bval" id="ca">{{ bank_acc_no }}</span></div><button class="bc" onclick="cp('ca',this)">📋 Copy</button></div>
+<div class="br"><div><span class="bl">Branch</span><span class="bval">{{ bank_branch }}</span></div></div>
+<div class="br"><div><span class="bl">SWIFT Code (International / Wise)</span><span class="bval" id="cs">{{ bank_swift }}</span></div><button class="bc" onclick="cp('cs',this)">📋 Copy</button></div></div>
+<div class="cd" style="border-left-color:#10b981"><h2>✅ Send Payment Receipt</h2><p>Enter details below and send receipt screenshot on WhatsApp:</p>
+<input type="text" id="pn" placeholder="Your Full Name"><input type="text" id="ps" placeholder="Service / Amount (e.g. Safari - $50)">
+<button class="btn bw" onclick="payWa()">📲 Send Receipt via WhatsApp</button></div></div>
+<div id="t-tools" class="tc"><div class="cd"><h2>🛺 Tuk-Tuk Fare Estimator</h2><input type="number" id="km" placeholder="Distance in km" oninput="tk()"><div class="rb" id="tkr">Estimated Fare: LKR 0</div></div>
+<div class="cd"><h2>💱 Currency Converter to LKR</h2><select id="cty" onchange="cc()"><option value="300">🇺🇸 USD ($1 ≈ 300 LKR)</option><option value="325">🇪🇺 EUR (€1 ≈ 325 LKR)</option><option value="380">🇬🇧 GBP (£1 ≈ 380 LKR)</option></select>
+<input type="number" id="amt" placeholder="Enter amount" oninput="cc()"><div class="rb" id="ccr">Approx: LKR 0</div></div>
+<div class="cd"><h2>🗣️ Sinhala Phrases</h2>
+<div class="pi"><div><b>Ayubowan</b><br><small>Hello</small></div><button onclick="spk('Ayubowan')">🔊</button></div>
+<div class="pi"><div><b>Bohoma Isthuthi</b><br><small>Thank you</small></div><button onclick="spk('Bohoma Isthuthi')">🔊</button></div></div></div>
+<div id="t-safety" class="tc"><div class="cd" style="border-left-color:var(--d)"><h2>🚨 Emergency Hotlines</h2><div class="g2">
+<a href="tel:1912" class="btn bd">👮 Tourist Police (1912)</a><a href="tel:1990" class="btn bd">🚑 Ambulance (1990)</a>
+<a href="tel:119" class="btn bd">🚓 Police (119)</a><a href="tel:110" class="btn bd">🔥 Fire (110)</a></div></div></div></div>
+<nav class="nav">
+<button class="ni act" onclick="tab('home',this)"><span class="nic">🏠</span>Home</button>
+<button class="ni" onclick="tab('places',this)"><span class="nic">🗺️</span>Places</button>
+<button class="ni" onclick="tab('pay',this)"><span class="nic">💳</span>Pay</button>
+<button class="ni" onclick="tab('tools',this)"><span class="nic">🧮</span>Tools</button>
+<button class="ni" onclick="tab('safety',this)"><span class="nic">🚨</span>Safety</button></nav>
 <script>
-    let selectedLang = 'en';
-    let selectedCity = 'Sigiriya';
-    let currentLat = null, currentLon = null;
-    const cityData = {
-        Sigiriya: { siName: "සීගිරිය", tip: "Climb Sigiriya Lion Rock early at 6:30 AM to avoid heat and crowds." },
-        Kandy: { siName: "මහනුවර / දිගන", tip: "In Kandy & Digana, dress modestly when visiting the Temple of the Tooth." },
-        Dambulla: { siName: "දඹුල්ල", tip: "Keep your shoes at the official rack at Dambulla Cave Temple." },
-        Polonnaruwa: { siName: "පොළොන්නරුව", tip: "Renting a bicycle is the best way to explore Polonnaruwa ruins." },
-        Ella: { siName: "ඇල්ල", tip: "Check train timings early for Nine Arches Bridge." },
-        Galle: { siName: "ගාල්ල", tip: "Walk along Galle Fort ramparts during sunset." }
-    };
-    function syncCity(city) {
-        selectedCity = city;
-        document.getElementById('splash-city').value = city;
-        document.getElementById('main-city').value = city;
-        document.getElementById('header-city').innerText = city;
-        const info = cityData[city] || cityData['Sigiriya'];
-        document.getElementById('splash-title').innerText = `🙏 Ayubowan! (${city})`;
-        document.getElementById('splash-sub').innerHTML = `ආයුබෝවන්! ${info.siName} සංචාරක මාර්ගෝපදේශක 2027 වෙත සාදරයෙන් පිළිගනිමු.`;
-        document.getElementById('city-tip-box').innerHTML = `💡 <strong>${city} Local Tip:</strong> ${info.tip}`;
-        updateTexts();
-    }
-    function updateTexts() {
-        const city = selectedCity;
-        const info = cityData[city] || cityData['Sigiriya'];
-        const translations = {
-            en: { head: `👋 Ayubowan! Welcome to ${city}`, desc: `I'm <strong>{{ guide_name }}</strong>. Need safe transport or emergency assistance in <strong>${city}</strong>? I'm just one tap away.`, wa: `💬 Chat with {{ guide_name }} (${city})`, voice: `Ayubowan! Welcome to ${city}, Sri Lanka. I am {{ guide_name }}, your local guide.` },
-            si: { head: `🙏 ආයුබෝවන්! ${info.siName} වෙත සාදරයෙන් පිළිගනිමු`, desc: `මම <strong>{{ guide_name }}</strong>. <strong>${info.siName}</strong> ප්‍රදේශයේ ඕනෑම උදව්වකට පහත බොත්තම ඔබන්න.`, wa: `💬 {{ guide_name }} සමඟ WhatsApp කතා කරන්න`, voice: `Ayubowan! Welcome to ${city}, Sri Lanka.` },
-            fr: { head: `👋 Ayubowan! Bienvenue à ${city}`, desc: `Je suis <strong>{{ guide_name }}</strong>. Besoin d'assistance à <strong>${city}</strong> ? Contactez-moi.`, wa: `💬 Discuter avec {{ guide_name }}`, voice: `Ayubowan! Bienvenue à ${city}.` },
-            de: { head: `👋 Ayubowan! Willkommen in ${city}`, desc: `Ich bin <strong>{{ guide_name }}</strong>. Brauchen Sie Hilfe in <strong>${city}</strong>? Kontaktieren Sie mich.`, wa: `💬 Mit {{ guide_name }} chatten`, voice: `Ayubowan! Willkommen in ${city}.` }
-        };
-        const t = translations[selectedLang];
-        document.getElementById('txt-welcome-head').innerHTML = t.head;
-        document.getElementById('txt-welcome-desc').innerHTML = t.desc;
-        document.getElementById('txt-wa-btn').innerText = t.wa;
-        document.getElementById('wa-main-link').href = `https://wa.me{{ whatsapp }}?text=${encodeURIComponent(`Ayubowan {{ guide_name }}! I am in ${city} and need assistance.`)}`;
-        return t.voice;
-    }
-    function startApp(lang) { selectedLang = lang; const v = updateTexts(); document.getElementById('welcome-overlay').classList.add('hidden'); speakText(v); }
-    function switchTab(tabName, el) { document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active')); document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active')); document.getElementById('tab-' + tabName).classList.add('active'); el.classList.add('active'); }
-    function playWelcome() { speakText(updateTexts()); }
-    function speakText(text) { if ('speechSynthesis' in window) { window.speechSynthesis.cancel(); const m = new SpeechSynthesisUtterance(text); m.lang = selectedLang === 'fr' ? 'fr-FR' : (selectedLang === 'de' ? 'de-DE' : 'en-US'); window.speechSynthesis.speak(m); } }
-    if ('getBattery' in navigator) { navigator.getBattery().then(b => { const u = () => document.getElementById('battery-status').innerText = "🔋 Battery: " + Math.round(b.level * 100) + "%"; u(); b.addEventListener('levelchange', u); }); }
-    function detectNearestCity(lat, lon) {
-        const cities = [ { name: "Sigiriya", lat: 7.9570, lon: 80.7603 }, { name: "Kandy", lat: 7.2906, lon: 80.6337 }, { name: "Dambulla", lat: 7.8742, lon: 80.6511 }, { name: "Polonnaruwa", lat: 7.9403, lon: 81.0188 }, { name: "Ella", lat: 6.8667, lon: 81.0466 }, { name: "Galle", lat: 6.0535, lon: 80.2210 } ];
-        let closest = "Sigiriya", minDist = 9999;
-        cities.forEach(c => { const d = Math.hypot(lat - c.lat, lon - c.lon); if (d < minDist) { minDist = d; closest = c.name; } });
-        if (minDist < 0.6) syncCity(closest);
-    }
-    let autoDetected = false;
-    if ("geolocation" in navigator) { navigator.geolocation.watchPosition(p => { currentLat = p.coords.latitude.toFixed(5); currentLon = p.coords.longitude.toFixed(5); document.getElementById('gps-status').innerText = `📍 GPS: ${currentLat}, ${currentLon}`; if (!autoDetected) { detectNearestCity(p.coords.latitude, p.coords.longitude); autoDetected = true; } }, () => { document.getElementById('gps-status').innerText = "📍 GPS: Enable Location"; }); }
-    function sendSOS() { let loc = currentLat ? `https://google.com{currentLat},${currentLon}` : "Location not enabled"; window.open(`https://wa.me{{ whatsapp }}?text=${encodeURIComponent(`🚨 SOS HELP NEEDED! Hi {{ guide_name }}, I need help near ${selectedCity}. GPS: ${loc}`)}`, '_blank'); }
-    function calcTukTuk() { const km = parseFloat(document.getElementById('km-input').value) || 0; const min = km > 0 ? Math.round(100 + (km * 90)) : 0; document.getElementById('tuktuk-result').innerText = km > 0 ? `Fair Price: LKR ${min} - ${min + 100}` : "Estimated Fare: LKR 0"; }
-    function calcCurrency() { const r = parseFloat(document.getElementById('currency-type').value); const a = parseFloat(document.getElementById('amount-input').value) || 0; document.getElementById('currency-result').innerText = `Approx: LKR ${Math.round(a * r).toLocaleString()}`; }
-</script>
-</body>
-</html>
-"""
-
-@app.route('/')
+let lang="en",city="Sigiriya",lat=null,lon=null;
+const cd={Sigiriya:{s:"සීගිරිය",t:"Climb Sigiriya early at 6:30 AM."},Kandy:{s:"මහනුවර",t:"Dress modestly at Temple of the Tooth."},Dambulla:{s:"දඹුල්ල",t:"Visit Cave Temple early."},Polonnaruwa:{s:"පොළොන්නරුව",t:"Rent a bicycle."},Ella:{s:"ඇල්ල",t:"Check train times."},Galle:{s:"ගාල්ල",t:"Walk Galle Fort at sunset."}};
+function sync(c){city=c;document.getElementById("sc").value=c;document.getElementById("mc").value=c;document.getElementById("hc").innerText=c;const i=cd[c]||cd.Sigiriya;document.getElementById("st").innerText="🙏 Ayubowan! ("+c+")";document.getElementById("tip").innerHTML="💡 <b>"+c+" Tip:</b> "+i.t;upd();}
+function upd(){const i=cd[city]||cd.Sigiriya;document.getElementById("wh").innerText="👋 Ayubowan! Welcome to "+city;document.getElementById("wal").href="https://wa.me{{ whatsapp }}?text="+encodeURIComponent("Ayubowan {{ guide_name }}! I am in "+city);return "Ayubowan! Welcome to "+city+", Sri Lanka. I am {{ guide_name }}.";}
+function go(l){lang=l;const v=upd();document.getElementById("ov").classList.add("hide");spk(v);}
+function tab(n,e){document.querySelectorAll(".tc").forEach(x=>x.classList.remove("act"));document.querySelectorAll(".ni").forEach(x=>x.classList.remove("act"));document.getElementById("t-"+n).classList.add("act");e.classList.add("act");}
+function playW(){spk(upd());}
+function spk(t){if("speechSynthesis" in window){window.speechSynthesis.cancel();window.speechSynthesis.speak(new SpeechSynthesisUtterance(t));}}
+if("getBattery" in navigator){navigator.getBattery().then(b=>{const u=()=>document.getElementById("bat").innerText="🔋 "+Math.round(b.level*100)+"%";u();b.addEventListener("levelchange",u);});}
+if("geolocation" in navigator){navigator.geolocation.watchPosition(p=>{lat=p.coords.latitude.toFixed(5);lon=p.coords.longitude.toFixed(5);document.getElementById("gps").innerText="📍 "+lat+","+lon;});}
+function sos(){let l=lat?"https://google.com"+lat+","+lon:"No GPS";window.open("https://wa.me{{ whatsapp }}?text="+encodeURIComponent("🚨 SOS HELP! Area: "+city+" GPS: "+l),"_blank");}
+function tk(){const k=parseFloat(document.getElementById("km").value)||0;const m=k>0?Math.round(100+k*90):0;document.getElementById("tkr").innerText=k>0?"Fair Price: LKR "+m+" - "+(m+100):"Estimated Fare: LKR 0";}
+function cc(){const r=parseFloat(document.getElementById("cty").value);const a=parseFloat(document.getElementById("amt").value)||0;document.getElementById("ccr").innerText="Approx: LKR "+Math.round(a*r).toLocaleString();}
+function cp(id,b){navigator.clipboard.writeText(document.getElementById(id).innerText).then(()=>{const o=b.innerText;b.innerText="✅ Copied!";setTimeout(()=>b.innerText=o,2000);});}
+function payWa(){const n=document.getElementById("pn").value||"Guest";const s=document.getElementById("ps").value||"Booking";const m="✅ PAYMENT RECEIPT\nHi {{ guide_name }},\nTransferred to BOC (91260362).\nName: "+n+"\nDetails: "+s+"\nArea: "+city;window.open("https://wa.me{{ whatsapp }}?text="+encodeURIComponent(m),"_blank");}
+</script></body></html>"""
+@app.route("/")
 def home():
-    return render_template_string(HTML_TEMPLATE, guide_name=GUIDE_NAME, whatsapp=WHATSAPP_NUMBER)
-
-if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    return render_template_string(HTML, guide_name=GUIDE_NAME, whatsapp=WHATSAPP_NUMBER, bank_name=BANK_NAME, bank_acc_name=BANK_ACCOUNT_NAME, bank_acc_no=BANK_ACCOUNT_NO, bank_branch=BANK_BRANCH, bank_swift=BANK_SWIFT)
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000, debug=True)
