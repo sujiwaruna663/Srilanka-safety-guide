@@ -42,7 +42,7 @@ input,select{width:100%;padding:10px;margin:6px 0;border:1px solid #cbd5e1;borde
 .ni{background:none;border:none;color:#64748b;font-size:0.72rem;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px}
 .ni.act{color:var(--p)}.nic{font-size:1.2rem}
 </style></head><body>
-HTML += """<div id="ov"><div class="av">🙏</div><h2 id="st">Ayubowan!</h2>
+<div id="ov"><div class="av">🙏</div><h2 id="st">Ayubowan!</h2>
 <p id="ss">ආයුබෝවන්! සීගිරිය සංචාරක මාර්ගෝපදේශක 2027 වෙත සාදරයෙන් පිළිගනිමු.</p>
 <select id="sc" class="sel" onchange="sync(this.value)">
 <option value="Sigiriya">📍 Area: Sigiriya (සීගිරිය)</option>
