@@ -110,8 +110,8 @@ input,select{width:100%;padding:10px;margin:6px 0;border:1px solid #cbd5e1;borde
 let lang="en",city="Sigiriya",lat=null,lon=null;
 const cd={Sigiriya:{s:"සීගිරිය",t:"Climb Sigiriya early at 6:30 AM."},Kandy:{s:"මහනුවර",t:"Dress modestly at Temple of the Tooth."},Dambulla:{s:"දඹුල්ල",t:"Visit Cave Temple early."},Polonnaruwa:{s:"පොළොන්නරුව",t:"Rent a bicycle."},Ella:{s:"ඇල්ල",t:"Check train times."},Galle:{s:"ගාල්ල",t:"Walk Galle Fort at sunset."}};
 function sync(c){city=c;document.getElementById("sc").value=c;document.getElementById("mc").value=c;document.getElementById("hc").innerText=c;const i=cd[c]||cd.Sigiriya;document.getElementById("st").innerText="🙏 Ayubowan! ("+c+")";document.getElementById("tip").innerHTML="💡 <b>"+c+" Tip:</b> "+i.t;upd();}
-function upd(){const i=cd[city]||cd.Sigiriya;document.getElementById("wh").innerText="👋 Ayubowan! Welcome to "+city;document.getElementById("wal").href="https://wa.me{{ whatsapp }}?text="+encodeURIComponent("Ayubowan {{ guide_name }}! I am in "+city);return "Ayubowan! Welcome to "+city+", Sri Lanka. I am {{ guide_name }}.";}
-function go(l){lang=l;const v=upd();document.getElementById("ov").classList.add("hide");spk(v);}
+function upd(){document.getElementById("wh").innerText="👋 Ayubowan! Welcome to "+city;document.getElementById("wal").href="https://wa.me{{ whatsapp }}?text="+encodeURIComponent("Ayubowan {{ guide_name }}! I am in "+city);return "Ayubowan! Welcome to "+city+", Sri Lanka.";}
+function go(l){lang=l;const v=upd();document.getElementById("ov").style.display="none";spk(v);}
 function tab(n,e){document.querySelectorAll(".tc").forEach(x=>x.classList.remove("act"));document.querySelectorAll(".ni").forEach(x=>x.classList.remove("act"));document.getElementById("t-"+n).classList.add("act");e.classList.add("act");}
 function playW(){spk(upd());}
 function spk(t){if("speechSynthesis" in window){window.speechSynthesis.cancel();window.speechSynthesis.speak(new SpeechSynthesisUtterance(t));}}
@@ -123,8 +123,10 @@ function cc(){const r=parseFloat(document.getElementById("cty").value);const a=p
 function cp(id,b){navigator.clipboard.writeText(document.getElementById(id).innerText).then(()=>{const o=b.innerText;b.innerText="✅ Copied!";setTimeout(()=>b.innerText=o,2000);});}
 function payWa(){const n=document.getElementById("pn").value||"Guest";const s=document.getElementById("ps").value||"Booking";const m="✅ PAYMENT RECEIPT\nHi {{ guide_name }},\nTransferred to BOC (91260362).\nName: "+n+"\nDetails: "+s+"\nArea: "+city;window.open("https://wa.me{{ whatsapp }}?text="+encodeURIComponent(m),"_blank");}
 </script></body></html>"""
+
 @app.route("/")
 def home():
     return render_template_string(HTML, guide_name=GUIDE_NAME, whatsapp=WHATSAPP_NUMBER, bank_name=BANK_NAME, bank_acc_name=BANK_ACCOUNT_NAME, bank_acc_no=BANK_ACCOUNT_NO, bank_branch=BANK_BRANCH, bank_swift=BANK_SWIFT)
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=True)
