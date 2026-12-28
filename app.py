@@ -76,7 +76,7 @@ input,select{width:100%;padding:10px;margin:6px 0;border:1px solid #cbd5e1;borde
 <a href="https://wa.me{{ whatsapp }}?text=Hi%20{{ guide_name }},%20visit%20Wood%20Carving" class="btn bw" target="_blank">🚗 Free Visit</a></div></div>
 <div class="cd" style="border-left-color:#dc2626"><h2>🆘 Live GPS SOS Alert</h2><p>Send your exact live GPS coordinates to {{ guide_name }} via WhatsApp.</p>
 <button class="btn bs" onclick="sos()">🚨 Send Live Location SOS</button></div></div>
-HTML += """<div id="t-places" class="tc">
+<div id="t-places" class="tc">
 <div class="cd"><h2>🏰 Sigiriya Lion Rock</h2><p><b>Best Time:</b> 6:30 AM • <b>Ticket:</b> ~$35 USD</p><a href="https://google.com" class="btn bm" target="_blank">📍 Google Maps</a></div>
 <div class="cd"><h2>⛰️ Pidurangala Rock</h2><p><b>Best Time:</b> 5:30 AM • <b>Ticket:</b> ~LKR 1,000</p><a href="https://google.com" class="btn bm" target="_blank">📍 Google Maps</a></div>
 <div class="cd"><h2>🛕 Temple of the Tooth (Kandy)</h2><p>Cover shoulders & knees, remove shoes.</p><a href="https://google.com" class="btn bm" target="_blank">📍 Google Maps</a></div>
