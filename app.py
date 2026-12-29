@@ -74,7 +74,7 @@ h1 { font-size: 25px; font-weight: 800; background: linear-gradient(90deg, #fff,
 </div>
 <div class="section-box">
 <div class="section-title" id="mapTitle">🛰️ 3D AI Satellite Map - Sri Lanka</div>
-<iframe class="map-frame" src="https://google.com" allowfullscreen loading="lazy"></iframe>
+<iframe class="map-frame" src="https://maps.google.com/maps?q=Sri%20Lanka&t=k&z=7&ie=UTF8&iwloc=&output=embed" allowfullscreen loading="lazy"></iframe>
 </div>
 <div class="section-box">
 <div class="section-title" id="vidTitle">🎥 Explore Sri Lanka</div>
