@@ -56,6 +56,21 @@ h1 { font-size: 25px; font-weight: 800; background: linear-gradient(90deg, #fff,
   .btn-red { background: #dc2626; color: #fff; }
   .hosp-box { background: rgba(0,0,0,0.4); border-left: 4px solid #f87171; padding: 10px; border-radius: 8px; margin-top: 8px; }
 </style>
+<style>
+  .super-box { background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 16px; padding: 15px; margin-top: 16px; color: #fff; text-align: left; }
+  .dig-font { font-family: 'Orbitron', sans-serif; letter-spacing: 2px; }
+  .sl-time-card { background: linear-gradient(90deg, #0284c7, #2563eb); padding: 12px; border-radius: 12px; text-align: center; margin: 8px 0; }
+  .w-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .w-cell { background: rgba(255,255,255,0.08); padding: 8px; border-radius: 10px; text-align: center; }
+  .sos-red-box { background: linear-gradient(135deg, #450a0a, #7f1d1d); border: 2px solid #ef4444; border-radius: 16px; padding: 16px; margin-top: 18px; color: #fff; box-shadow: 0 0 20px rgba(239,68,68,0.6); text-align: left; }
+  .live-badge { display: inline-flex; align-items: center; gap: 6px; background: #dc2626; color: #fff; font-weight: 700; font-size: 11px; padding: 5px 12px; border-radius: 99px; animation: pulseR 1.5s infinite; }
+  .dot-live { width: 9px; height: 9px; background: #fff; border-radius: 50%; animation: blinkD 0.8s infinite alternate; }
+  @keyframes pulseR { 0% { box-shadow: 0 0 0 0 rgba(239,68,68,0.8); } 70% { box-shadow: 0 0 0 10px rgba(239,68,68,0); } 100% { box-shadow: 0 0 0 0 rgba(239,68,68,0); } }
+  @keyframes blinkD { from { opacity: 1; } to { opacity: 0.2; } }
+  .s-inp { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #64748b; background: #0f172a; color: #fff; margin: 6px 0 10px 0; box-sizing: border-box; font-size: 14px; }
+  .s-btn { width: 100%; padding: 11px; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 14px; }
+  .h-card { background: rgba(0,0,0,0.4); border-left: 4px solid #f87171; padding: 10px; border-radius: 8px; margin-top: 8px; font-size: 13px; }
+</style>
 </head>
 <body>
 <div class="container">
