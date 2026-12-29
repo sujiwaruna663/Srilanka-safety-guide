@@ -441,8 +441,10 @@ function filterPlaces() { let q = document.getElementById('place-search').value.
 </div>
 <script>
 async function fetchWeather() {
-  const c = document.getElementById("weather-city").value.split(",");
+  const sel = document.getElementById("weather-city");
   const d = document.getElementById("weather-display");
+  if (!sel || !d) return;
+  const c = sel.value.split(",");
   try {
     const r = await fetch(`https://open-meteo.com{c[0]}&longitude=${c[1]}&current_weather=true`);
     const data = await r.json();
@@ -451,7 +453,56 @@ async function fetchWeather() {
     d.innerHTML = `<div style="font-size:20px;font-weight:bold;">☀️ ${t}°C</div><div style="font-size:13px;">💨 Wind: ${w} km/h • Live Update</div>`;
   } catch (e) { d.innerHTML = "⚠️ Weather unavailable"; }
 }
-fetchWeather();
+
+function startAllIslandAutoLocation() {
+  if ("geolocation" in navigator) {
+    navigator.geolocation.watchPosition(async (pos) => {
+      const lat = pos.coords.latitude.toFixed(4);
+      const lon = pos.coords.longitude.toFixed(4);
+      const sel = document.getElementById("weather-city");
+      if (!sel) return;
+      
+      let placeName = "Current Location";
+      try {
+        const geoRes = await fetch(`https://bigdatacloud.net{lat}&longitude=${lon}&localityLanguage=en`);
+        const geo = await geoRes.json();
+        placeName = geo.locality || geo.city || geo.principalSubdivision || "Sri Lanka";
+      } catch (e) {}
+
+      let autoOpt = document.getElementById("auto-gps-opt");
+      if (!autoOpt) {
+        autoOpt = document.createElement("option");
+        autoOpt.id = "auto-gps-opt";
+        sel.insertBefore(autoOpt, sel.firstChild);
+      }
+      autoOpt.value = `${lat},${lon}`;
+      autoOpt.text = `📍 ${placeName} (Auto Live)`;
+      
+      if (!sel.dataset.manualOverride) {
+        sel.value = autoOpt.value;
+        fetchWeather();
+      }
+    }, (err) => {
+      console.log("GPS permission denied or unavailable");
+    }, { enableHighAccuracy: true, maximumAge: 10000, timeout: 15000 });
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const sel = document.getElementById("weather-city");
+  if (sel) {
+    sel.addEventListener("change", (e) => {
+      if (e.target.selectedOptions[0].id !== "auto-gps-opt") {
+        sel.dataset.manualOverride = "true";
+      } else {
+        delete sel.dataset.manualOverride;
+      }
+      fetchWeather();
+    });
+  }
+  fetchWeather();
+  startAllIslandAutoLocation();
+});
 
 function getWa() {
   const l = document.querySelector("a[href*='wa.me/']");
@@ -478,6 +529,135 @@ function addReview() {
   document.getElementById("rev-name").value = "";
   document.getElementById("rev-text").value = "";
 }
+</script>
+
+
+<!-- All-Island Live Auto-Location & Weather -->
+<div id="live-tracker-box" style="background:#1e293b; color:#f8fafc; padding:15px; border-radius:12px; margin:15px 0; border-left:5px solid #10b981; font-family:sans-serif;">
+  <div style="font-size:13px; color:#94a3b8;">📍 ඔබ දැන් සිටින ස්ථානය (Live Auto-Location):</div>
+  <div id="live-place" style="font-size:18px; font-weight:bold; margin:4px 0; color:#34d399;">ස්ථානය සොයමින් පවතී...</div>
+  <div id="live-weather" style="font-size:14px; color:#e2e8f0;">🌡️ කාලගුණය පරීක්ෂා කරමින්...</div>
+</div>
+
+<script>
+if ("geolocation" in navigator) {
+  navigator.geolocation.watchPosition(async (pos) => {
+    const lat = pos.coords.latitude;
+    const lon = pos.coords.longitude;
+    try {
+      const geoRes = await fetch(`https://bigdatacloud.net{lat}&longitude=${lon}&localityLanguage=en`);
+      const geo = await geoRes.json();
+      const city = geo.locality || geo.city || "Sri Lanka";
+      const region = geo.principalSubdivision || "";
+      document.getElementById("live-place").innerText = region ? `${city}, ${region}` : city;
+
+      const wRes = await fetch(`https://open-meteo.com{lat}&longitude=${lon}&current_weather=true`);
+      const wData = await wRes.json();
+      if (wData.current_weather) {
+        document.getElementById("live-weather").innerText = `🌡️ උෂ්ණත්වය: ${wData.current_weather.temperature}°C | 💨 සුළඟ: ${wData.current_weather.windspeed} km/h`;
+      }
+    } catch (e) {
+      document.getElementById("live-place").innerText = `GPS: ${lat.toFixed(4)}, ${lon.toFixed(4)}`;
+    }
+  }, (err) => {
+    document.getElementById("live-place").innerText = "කරුණාකර දුරකථනයේ Location (GPS) On කරන්න";
+  }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 15000 });
+}
+</script>
+
+
+<!-- All-Island Auto-Location for Main Area -->
+<script>
+(function() {
+  const sriLankaHubs = [
+    { id: "Sigiriya", name: "Sigiriya", lat: 7.9570, lon: 80.7603 },
+    { id: "Kandy", name: "Kandy / Digana", lat: 7.2906, lon: 80.6337 },
+    { id: "Dambulla", name: "Dambulla", lat: 7.8742, lon: 80.6511 },
+    { id: "Polonnaruwa", name: "Polonnaruwa", lat: 7.9403, lon: 81.0188 },
+    { id: "Ella", name: "Ella", lat: 6.8667, lon: 81.0466 },
+    { id: "Galle", name: "Galle", lat: 6.0535, lon: 80.2210 }
+  ];
+
+  function getDist(lat1, lon1, lat2, lon2) {
+    const R = 6371;
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLon = (lon2 - lon1) * Math.PI / 180;
+    const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+              Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+              Math.sin(dLon/2) * Math.sin(dLon/2);
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+  }
+
+  let manualSelected = false;
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const mainSel = document.getElementById("main-city");
+    if (!mainSel) return;
+
+    mainSel.addEventListener("change", () => {
+      manualSelected = true;
+    });
+
+    if ("geolocation" in navigator) {
+      navigator.geolocation.watchPosition(async (pos) => {
+        if (manualSelected) return;
+        const lat = pos.coords.latitude;
+        const lon = pos.coords.longitude;
+
+        // ආසන්නතම ප්‍රධාන නගරය සෙවීම
+        let nearest = sriLankaHubs[0];
+        let minD = Infinity;
+        for (const h of sriLankaHubs) {
+          const d = getDist(lat, lon, h.lat, h.lon);
+          if (d < minD) { minD = d; nearest = h; }
+        }
+
+        // සැබෑ නගරයේ නම (Reverse Geocode) ලබා ගැනීම
+        let realPlace = nearest.name;
+        try {
+          const res = await fetch(`https://bigdatacloud.net{lat}&longitude=${lon}&localityLanguage=en`);
+          const geo = await res.json();
+          if (geo.locality || geo.city) {
+            realPlace = geo.locality || geo.city;
+          }
+        } catch (e) {}
+
+        // Main Area Dropdown එක යාවත්කාලීන කිරීම
+        if (mainSel.value !== nearest.id) {
+          mainSel.value = nearest.id;
+          if (typeof syncCity === "function") {
+            syncCity(nearest.id);
+          }
+        }
+
+        // තෝරාගත් Option එකේ නමට සජීවී ස්ථානය පෙන්වීම
+        const activeOpt = mainSel.querySelector(`option[value="${nearest.id}"]`);
+        if (activeOpt) {
+          activeOpt.text = `📍 ${realPlace} (${nearest.name}) • Auto`;
+        }
+
+        // Weather City Dropdown එකත් ඇත්නම් එයද සජීවී GPS අගයට මාරු කිරීම
+        const wSel = document.getElementById("weather-city");
+        if (wSel) {
+          let wAuto = document.getElementById("w-live-opt");
+          if (!wAuto) {
+            wAuto = document.createElement("option");
+            wAuto.id = "w-live-opt";
+            wSel.insertBefore(wAuto, wSel.firstChild);
+          }
+          wAuto.value = `${lat.toFixed(4)},${lon.toFixed(4)}`;
+          wAuto.text = `📍 ${realPlace} (Live)`;
+          wSel.value = wAuto.value;
+          if (typeof fetchWeather === "function") {
+            fetchWeather();
+          }
+        }
+      }, (err) => {
+        console.log("GPS inactive:", err.message);
+      }, { enableHighAccuracy: true, maximumAge: 10000, timeout: 15000 });
+    }
+  });
+})();
 </script>
 
 </body>
