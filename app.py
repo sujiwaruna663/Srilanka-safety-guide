@@ -83,11 +83,11 @@ HTML_TEMPLATE = """
     </div>
     <div class="main-card">
         <h1 id="title-text">Sri Lanka Safe Guide 2027</h1>
-        <p id="welcome-text">Welcome! Your clean base page is ready.</p>
+        <p id="welcome-text">Termux Update Successful! Welcome to Sri Lanka Safe Guide.</p>
     </div>
     <script>
         const translations = {
-            en: { title: "Sri Lanka Safe Guide 2027", welcome: "Welcome! Your clean base page is ready." },
+            en: { title: "Sri Lanka Safe Guide 2027", welcome: "Termux Update Successful! Welcome to Sri Lanka Safe Guide." },
             si: { title: "ශ්‍රී ලංකා ආරක්ෂිත මාර්ගෝපදේශය 2027", welcome: "සාදරයෙන් පිළිගනිමු! ඔබේ නව මූලික පිටුව දැන් සූදානම්." },
             ta: { title: "இலங்கை பாதுகாப்பு வழிகாட்டி 2027", welcome: "நல்வரவு! உங்கள் புதிய அடிப்படை பக்கம் தயாராக உள்ளது." },
             ru: { title: "Безопасный гид по Шри-Ланке 2027", welcome: "Добро пожаловать! Ваша базовая страница готова." },
