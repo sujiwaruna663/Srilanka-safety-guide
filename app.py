@@ -37,6 +37,25 @@ h1 { font-size: 25px; font-weight: 800; background: linear-gradient(90deg, #fff,
 .video-player { width: 100%; border-radius: 12px; display: block; }
 .footer-tag { margin-top: 18px; font-size: 12px; color: #94a3b8; font-weight: 600; }
 </style>
+    <link href="https://googleapis.com" rel="stylesheet">
+<style>
+  .super-card { background: linear-gradient(135deg, #0f172a, #1e293b); border: 1px solid #38bdf8; border-radius: 16px; padding: 16px; margin: 14px 0; color: #f8fafc; font-family: 'Poppins', sans-serif; }
+  .digital-font { font-family: 'Orbitron', sans-serif; letter-spacing: 2px; }
+  .sl-clock-box { background: linear-gradient(90deg, #0284c7, #2563eb); padding: 14px; border-radius: 12px; text-align: center; margin-bottom: 10px; }
+  .world-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .world-item { background: rgba(255,255,255,0.08); padding: 8px; border-radius: 10px; text-align: center; }
+  .sos-danger-card { background: linear-gradient(135deg, #450a0a, #7f1d1d); border: 2px solid #ef4444; border-radius: 16px; padding: 16px; margin: 16px 0; color: #fff; box-shadow: 0 0 20px rgba(239,68,68,0.6); }
+  .live-red-badge { display: inline-flex; align-items: center; gap: 8px; background: #dc2626; color: #fff; font-weight: 700; font-size: 12px; padding: 6px 12px; border-radius: 99px; animation: pulseRed 1.5s infinite; }
+  .live-dot { width: 10px; height: 10px; background: #fff; border-radius: 50%; animation: blinkDot 0.8s infinite alternate; }
+  @keyframes pulseRed { 0% { box-shadow: 0 0 0 0 rgba(239,68,68,0.8); } 70% { box-shadow: 0 0 0 12px rgba(239,68,68,0); } 100% { box-shadow: 0 0 0 0 rgba(239,68,68,0); } }
+  @keyframes blinkDot { from { opacity: 1; } to { opacity: 0.2; } }
+  .super-input { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #64748b; background: #0f172a; color: #fff; margin: 6px 0 10px 0; box-sizing: border-box; }
+  .super-btn { width: 100%; padding: 12px; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; }
+  .btn-cyan { background: #0284c7; color: #fff; }
+  .btn-amber { background: #d97706; color: #fff; }
+  .btn-red { background: #dc2626; color: #fff; }
+  .hosp-box { background: rgba(0,0,0,0.4); border-left: 4px solid #f87171; padding: 10px; border-radius: 8px; margin-top: 8px; }
+</style>
 </head>
 <body>
 <div class="container">
@@ -147,6 +166,190 @@ u(); b.addEventListener("levelchange", u);
 });
 }
 </script>
+
+<!-- SUPER DIGITAL WORLD CLOCK -->
+<div class="super-card">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+    <span style="font-weight:700; color:#38bdf8;">🌍 SUPER WORLD CLOCK</span>
+    <span style="font-size:11px; background:#0369a1; padding:3px 8px; border-radius:8px;">LIVE SYNC</span>
+  </div>
+  <div class="sl-clock-box">
+    <div style="font-size:12px; opacity:0.9;">🇱🇰 SRI LANKA (LOCAL TIME)</div>
+    <div id="clock-sl" class="digital-font" style="font-size:26px; font-weight:800; margin-top:4px;">--:--:--</div>
+  </div>
+  <div class="world-grid">
+    <div class="world-item"><div style="font-size:11px; color:#94a3b8;">🇬🇧 LONDON (UK)</div><div id="clock-uk" class="digital-font" style="font-size:14px; color:#38bdf8;">--:--</div></div>
+    <div class="world-item"><div style="font-size:11px; color:#94a3b8;">🇺🇸 NEW YORK (USA)</div><div id="clock-us" class="digital-font" style="font-size:14px; color:#38bdf8;">--:--</div></div>
+    <div class="world-item"><div style="font-size:11px; color:#94a3b8;">🇩🇪 BERLIN (EU)</div><div id="clock-eu" class="digital-font" style="font-size:14px; color:#38bdf8;">--:--</div></div>
+    <div class="world-item"><div style="font-size:11px; color:#94a3b8;">🇦🇺 SYDNEY (AUS)</div><div id="clock-au" class="digital-font" style="font-size:14px; color:#38bdf8;">--:--</div></div>
+  </div>
+</div>
+
+<!-- LIVE CURRENCY CONVERTER -->
+<div class="super-card">
+  <h3 style="margin:0 0 10px 0; color:#34d399; font-size:17px;">💱 Smart Currency Converter (AI Voice)</h3>
+  <div style="display:flex; gap:10px;">
+    <input type="number" id="curr-amount" class="super-input" value="100" placeholder="Amount">
+    <select id="curr-type" class="super-input" style="width:130px;">
+      <option value="USD">🇺🇸 USD</option>
+      <option value="EUR">🇪🇺 EUR</option>
+      <option value="GBP">🇬🇧 GBP</option>
+      <option value="AUD">🇦🇺 AUD</option>
+      <option value="INR">🇮🇳 INR</option>
+    </select>
+  </div>
+  <button onclick="convertCurrency()" class="super-btn btn-cyan">Convert to LKR & Speak 🔊</button>
+  <div id="curr-result" class="digital-font" style="margin-top:12px; text-align:center; font-size:18px; color:#6ee7b7;"></div>
+</div>
+
+<!-- TUK-TUK / TAXI FAIR ESTIMATOR -->
+<div class="super-card">
+  <h3 style="margin:0 0 10px 0; color:#fbbf24; font-size:17px;">🛺 Tuk-Tuk & Taxi Fair Estimator</h3>
+  <input type="number" id="trip-km" class="super-input" placeholder="Enter Distance in km (e.g. 5)">
+  <select id="vehicle-type" class="super-input">
+    <option value="tuktuk">🛺 Tuk-Tuk (Three-Wheeler)</option>
+    <option value="car">🚗 Mini Car / Sedan</option>
+    <option value="van">🚐 Tourist Van (KDH)</option>
+  </select>
+  <button onclick="calculateFare()" class="super-btn btn-amber">Calculate Fair Price 🔊</button>
+  <div id="fare-result" style="margin-top:12px; text-align:center; font-weight:600; color:#fde68a;"></div>
+</div>
+
+<!-- SAFETY FIRST: RED LIVE SOS & NEARBY HOSPITALS -->
+<div class="sos-danger-card">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+    <span class="live-red-badge"><span class="live-dot"></span> SAFETY FIRST • LIVE SOS</span>
+    <span id="gps-status-badge" style="font-size:11px; color:#fca5a5;">🛰️ Detecting GPS...</span>
+  </div>
+  <h3 style="margin:12px 0 6px 0; font-size:18px; color:#fecaca;">🆘 Lost or Need Help? Alert Friend / Hotel</h3>
+  <p style="font-size:12px; color:#fee2e2; margin-bottom:10px;">Send your exact live GPS location directly to your friend or hotel via WhatsApp.</p>
+  <input type="tel" id="sos-phone" class="super-input" placeholder="Friend / Hotel WhatsApp (e.g. +94771234567)">
+  <button onclick="sendFriendSOS()" class="super-btn btn-red">🚨 SEND LIVE GPS SOS NOW</button>
+  <hr style="border-color:rgba(255,255,255,0.2); margin:16px 0;">
+  <h3 style="margin:0 0 8px 0; font-size:17px; color:#fecaca;">🏥 Nearest Government & Private Hospitals</h3>
+  <div id="hospital-list" style="font-size:13px;">
+    <div class="hosp-box">
+      <b>🚑 National Ambulance (Suwa Seriya):</b> <a href="tel:1990" style="color:#fde047; font-weight:bold;">Call 1990 (Free)</a><br>
+      <b>🚓 Tourist Police Emergency:</b> <a href="tel:1912" style="color:#fde047; font-weight:bold;">Call 1912</a>
+    </div>
+    <div id="dynamic-hospitals"></div>
+  </div>
+  <button onclick="openNearestHospitalMap()" class="super-btn" style="margin-top:12px; background:#fff; color:#991b1b;">📍 Open Nearest Hospitals on Map</button>
+</div>
+
+
+<script>
+function updateSuperClocks() {
+  const now = new Date();
+  const opts = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true };
+  const shortOpts = { hour: '2-digit', minute: '2-digit', hour12: true };
+  const slEl = document.getElementById('clock-sl');
+  if(slEl) {
+    slEl.innerText = now.toLocaleTimeString('en-US', { ...opts, timeZone: 'Asia/Colombo' });
+    document.getElementById('clock-uk').innerText = now.toLocaleTimeString('en-US', { ...shortOpts, timeZone: 'Europe/London' });
+    document.getElementById('clock-us').innerText = now.toLocaleTimeString('en-US', { ...shortOpts, timeZone: 'America/New_York' });
+    document.getElementById('clock-eu').innerText = now.toLocaleTimeString('en-US', { ...shortOpts, timeZone: 'Europe/Berlin' });
+    document.getElementById('clock-au').innerText = now.toLocaleTimeString('en-US', { ...shortOpts, timeZone: 'Australia/Sydney' });
+  }
+}
+setInterval(updateSuperClocks, 1000);
+updateSuperClocks();
+
+function aiSpeakText(text) {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.rate = 0.95;
+    utter.pitch = 1.05;
+    window.speechSynthesis.speak(utter);
+  }
+}
+
+const fxRates = { USD: 295, EUR: 320, GBP: 375, AUD: 195, INR: 3.5 };
+function convertCurrency() {
+  const amt = parseFloat(document.getElementById('curr-amount').value) || 0;
+  const curr = document.getElementById('curr-type').value;
+  const lkr = (amt * fxRates[curr]).toLocaleString();
+  document.getElementById('curr-result').innerText = `${amt} ${curr} = Rs. ${lkr} LKR`;
+  aiSpeakText(`${amt} ${curr} is approximately ${lkr} Sri Lankan Rupees.`);
+}
+
+function calculateFare() {
+  const km = parseFloat(document.getElementById('trip-km').value) || 0;
+  const type = document.getElementById('vehicle-type').value;
+  if (km <= 0) return;
+  let rate = type === 'tuktuk' ? 100 : (type === 'car' ? 160 : 250);
+  let base = type === 'tuktuk' ? 120 : (type === 'car' ? 250 : 500);
+  let total = Math.round(base + (km * rate));
+  document.getElementById('fare-result').innerText = `Estimated Fair Price: Rs. ${total.toLocaleString()} LKR`;
+  aiSpeakText(`Estimated fair price for ${km} kilometers is ${total} Sri Lankan Rupees.`);
+}
+
+let userLat = null, userLon = null;
+const regionalHospitals = [
+  { name: "Colombo National Hospital (Gov) / Asiri Surgical (Pvt)", lat: 6.918, lon: 79.869, govTel: "0112691111", pvtTel: "0114524400" },
+  { name: "Kandy National Hospital (Gov) / Suwasewana Hospital (Pvt)", lat: 7.286, lon: 80.631, govTel: "0812222261", pvtTel: "0812222404" },
+  { name: "Galle Karapitiya Teaching Hospital (Gov) / Ruhunu Hospital (Pvt)", lat: 6.067, lon: 80.226, govTel: "0912232267", pvtTel: "0912232929" },
+  { name: "Badulla Provincial General Hospital (Gov) / Central Hospital (Pvt)", lat: 6.991, lon: 81.055, govTel: "0552222261", pvtTel: "0552223300" },
+  { name: "Dambulla Base Hospital (Gov) / Sigiriya Medical Center (Pvt)", lat: 7.874, lon: 80.651, govTel: "0662284761", pvtTel: "0662285100" }
+];
+
+function getDistKm(lat1, lon1, lat2, lon2) {
+  const R = 6371;
+  const dLat = (lat2 - lat1) * Math.PI / 180;
+  const dLon = (lon2 - lon1) * Math.PI / 180;
+  const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;
+  return (R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a))).toFixed(1);
+}
+
+function initSafetyGPS() {
+  if (navigator.geolocation) {
+    navigator.geolocation.watchPosition(pos => {
+      userLat = pos.coords.latitude;
+      userLon = pos.coords.longitude;
+      document.getElementById('gps-status-badge').innerText = `🟢 GPS LOCKED (${userLat.toFixed(3)}, ${userLon.toFixed(3)})`;
+      let nearest = regionalHospitals[0];
+      let minDist = 9999;
+      regionalHospitals.forEach(h => {
+        let d = parseFloat(getDistKm(userLat, userLon, h.lat, h.lon));
+        if (d < minDist) { minDist = d; nearest = h; }
+      });
+      document.getElementById('dynamic-hospitals').innerHTML = `
+        <div class="hosp-box">
+          <div style="color:#fde047; font-weight:700;">📍 Nearest Medical Hub (~${minDist} km away)</div>
+          <div style="margin-top:4px;">${nearest.name}</div>
+          <div style="margin-top:6px;">
+            🏛️ Gov Tel: <a href="tel:${nearest.govTel}" style="color:#fff; text-decoration:underline;">${nearest.govTel}</a> | 
+            🏥 Pvt Tel: <a href="tel:${nearest.pvtTel}" style="color:#fff; text-decoration:underline;">${nearest.pvtTel}</a>
+          </div>
+        </div>
+      `;
+    }, err => {
+      document.getElementById('gps-status-badge').innerText = "⚠️ Enable GPS for Auto-Distance";
+    });
+  }
+}
+initSafetyGPS();
+
+function sendFriendSOS() {
+  const phone = document.getElementById('sos-phone').value.replace(/[^0-9]/g, '');
+  if (!phone) {
+    alert("Please enter your friend's or hotel's WhatsApp number first!");
+    aiSpeakText("Please enter your friend's or hotel's WhatsApp number first.");
+    return;
+  }
+  const mapLink = userLat ? `https://google.com{userLat},${userLon}` : "GPS Location Unavailable";
+  const msg = encodeURIComponent(`🚨 EMERGENCY SOS! I am a tourist in Sri Lanka and need help. My live location: ${mapLink}`);
+  aiSpeakText("Opening WhatsApp to send your emergency live location.");
+  window.open(`https://wa.me{phone}?text=${msg}`, '_blank');
+}
+
+function openNearestHospitalMap() {
+  const query = userLat ? `https://google.com{userLat},${userLon},14z` : "https://google.com";
+  window.open(query, '_blank');
+}
+</script>
+
 </body>
 </html>
 """
